@@ -3,13 +3,51 @@
 }
 
 .tl-item {
+  --node: 9px;
+  // Distance from the left edge to the centre of the line.
+  --line: 136px;
+  // Centre of the first line of text, where the dot sits.
+  --node-center: 13px;
+  position: relative;
   display: grid;
-  gap: 4px;
+  grid-template-columns: var(--line) minmax(0, 1fr);
+  column-gap: 32px;
+  padding-bottom: 48px;
+
+  // The line starts at this entry's dot and runs down to the next one.
+  &::before {
+    content: '';
+    position: absolute;
+    top: var(--node-center);
+    bottom: calc(var(--node-center) * -1);
+    left: var(--line);
+    width: 1px;
+    background: var(--page-border);
+  }
+}
+
+:host(:last-child) .tl-item {
+  padding-bottom: 0;
+
+  &::before {
+    bottom: 0;
+  }
 }
 
 .tl-date {
   color: var(--page-muted);
   font-size: 15px;
+  line-height: calc(var(--node-center) * 2);
+}
+
+.tl-node {
+  position: absolute;
+  top: calc(var(--node-center) - var(--node) / 2);
+  left: calc(var(--line) + 0.5px - var(--node) / 2);
+  width: var(--node);
+  height: var(--node);
+  border-radius: 50%;
+  background: var(--page-text);
 }
 
 .tl-head,
@@ -36,5 +74,14 @@ mat-card-content {
 
   li::marker {
     color: var(--page-muted);
+  }
+}
+
+// Narrow screens: line on the left edge, date above the role.
+@media (max-width: 720px) {
+  .tl-item {
+    --line: 4px;
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 28px;
   }
 }

@@ -1,4 +1,5 @@
+// Entries sit flush so the timeline line runs unbroken from one to the next;
+// the space between them is padding inside experience-card.
 .timeline {
   display: grid;
-  gap: 48px;
 }
