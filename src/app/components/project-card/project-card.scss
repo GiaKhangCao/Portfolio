@@ -7,7 +7,7 @@
 .project-card {
   @include mat.card-overrides((
     elevated-container-color: transparent,
-    elevated-container-shape: 0,
+    elevated-container-shape: 8px,
     elevated-container-elevation: none,
   ));
   @include mat.button-overrides((
@@ -16,6 +16,9 @@
     outlined-container-shape: 6px,
   ));
 
+  height: 100%;
+  padding: 24px;
+  border: 1px solid var(--page-border);
   color: inherit;
 }
 
@@ -26,6 +29,8 @@ mat-card-actions {
 }
 
 mat-card-content {
+  // Fills the box so the buttons line up along the bottom.
+  flex: 1;
   font-size: 16px;
   line-height: 1.65;
   letter-spacing: 0;
@@ -45,7 +50,7 @@ mat-card-content {
 }
 
 mat-card-actions {
-  margin-top: 16px;
+  margin-top: 24px;
 
   a {
     font-size: 14px;

@@ -1,4 +1,6 @@
+// Boxes sit side by side and stack when there isn't room for two.
 .project-grid {
   display: grid;
-  gap: 48px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px;
 }
