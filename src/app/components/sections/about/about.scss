@@ -1,20 +1,8 @@
-.about-section {
-  display: grid;
-  grid-template-columns: var(--split);
-}
-
 .about-text {
-  max-width: 68ch;
+  max-width: 66ch;
 
   p {
     margin: 0 0 1.2em;
-    color: var(--page-muted);
-
-    &:first-child {
-      color: var(--page-text);
-      font-size: clamp(20px, 2vw, 25px);
-      line-height: 1.45;
-    }
 
     &:last-child {
       margin-bottom: 0;
@@ -22,7 +10,6 @@
   }
 
   b {
-    color: var(--page-accent);
-    font-weight: 700;
+    font-weight: 600;
   }
 }

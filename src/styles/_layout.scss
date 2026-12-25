@@ -2,13 +2,12 @@
 // belongs in that component's own .scss file.
 
 :root {
-  --content-width: 1200px;
-  // Side padding that keeps content centred while backgrounds run full width.
+  --content-width: 960px;
+  // Side margin that keeps content centred.
   --gutter: max(20px, 5vw, calc((100vw - var(--content-width)) / 2));
-  --section-space: clamp(64px, 9vw, 120px);
-  // Left column (headings, dates, categories) and right column (content).
-  --split: minmax(0, 4fr) minmax(0, 8fr);
-  --radius: 14px;
+  --section-space: clamp(48px, 7vw, 88px);
+  // Section heading on the left, content on the right.
+  --split: minmax(0, 1fr) minmax(0, 3fr);
 }
 
 *,
@@ -18,36 +17,33 @@
 }
 
 .site-main section {
-  padding: var(--section-space) var(--gutter);
+  display: grid;
+  grid-template-columns: var(--split);
+  gap: 24px 32px;
+  margin: 0 var(--gutter);
+  padding: var(--section-space) 0;
+  border-top: 1px solid var(--page-border);
 }
 
 .site-main h1,
 .site-main h2,
 .site-main h3 {
   margin: 0;
-  font-weight: 800;
-  font-stretch: 118%;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.site-main h2 {
-  margin-bottom: clamp(28px, 4vw, 56px);
-  font-size: clamp(34px, 4.4vw, 56px);
-  line-height: 1.05;
-}
-
+.site-main h2,
 .site-main h3 {
-  font-size: clamp(21px, 2vw, 26px);
-  line-height: 1.2;
+  font-size: 18px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--page-button);
+  outline: 2px solid var(--page-text);
   outline-offset: 3px;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 720px) {
   :root {
     --split: minmax(0, 1fr);
   }
@@ -56,12 +52,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
   }
 }

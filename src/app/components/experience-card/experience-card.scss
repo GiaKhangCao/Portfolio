@@ -3,55 +3,13 @@
 }
 
 .tl-item {
-  --node: 20px;
-  position: relative;
   display: grid;
-  grid-template-columns: var(--split);
-  padding-bottom: 56px;
+  gap: 4px;
 }
 
 .tl-date {
-  padding-right: 48px;
-  color: var(--page-accent);
-  font-size: clamp(20px, 2vw, 25px);
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-// The node sits on the line between the date and the card.
-.tl-node {
-  position: absolute;
-  z-index: 1;
-  top: 6px;
-  left: calc(100% / 3 - 40px);
-  width: var(--node);
-  height: var(--node);
-  border: 5px solid var(--page-button);
-  border-radius: 50%;
-  background: var(--page-background);
-  transition: background-color 0.2s;
-}
-
-.tl-item::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  bottom: -6px;
-  left: calc(100% / 3 - 40px + var(--node) / 2 - 1.5px);
-  width: 3px;
-  background: var(--page-border);
-}
-
-.tl-item:hover .tl-node {
-  background: var(--page-button);
-}
-
-:host(:last-child) .tl-item {
-  padding-bottom: 0;
-
-  &::before {
-    bottom: 0;
-  }
+  color: var(--page-muted);
+  font-size: 15px;
 }
 
 .tl-head,
@@ -60,43 +18,23 @@ mat-card-content {
 }
 
 .tl-org {
-  margin-top: 4px;
   color: var(--page-muted);
+
+  i {
+    font-style: normal;
+  }
 }
 
 .tl-desc {
-  max-width: 68ch;
-  margin: 16px 0 0;
-  padding-left: 20px;
+  max-width: 66ch;
+  margin: 12px 0 0;
+  padding-left: 18px;
 
-  li {
-    padding-left: 4px;
-
-    & + li {
-      margin-top: 8px;
-    }
-
-    &::marker {
-      color: var(--page-accent);
-    }
-  }
-}
-
-@media (max-width: 800px) {
-  .tl-item {
-    padding-left: 38px;
+  li + li {
+    margin-top: 6px;
   }
 
-  .tl-date {
-    margin-bottom: 8px;
-    padding-right: 0;
-  }
-
-  .tl-node {
-    left: 0;
-  }
-
-  .tl-item::before {
-    left: calc(var(--node) / 2 - 1.5px);
+  li::marker {
+    color: var(--page-muted);
   }
 }

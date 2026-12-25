@@ -1,12 +1,9 @@
 .site-footer {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 28px var(--gutter);
-  background: var(--page-deep);
-  color: #ffffff;
-  font-size: 15px;
-  text-align: center;
+  margin: 0 var(--gutter);
+  padding: 28px 0;
+  border-top: 1px solid var(--page-border);
+  color: var(--page-muted);
+  font-size: 14px;
 
   p {
     margin: 0;

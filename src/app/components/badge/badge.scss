@@ -1,39 +1,25 @@
 .skill-item {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 12px;
-  height: 100%;
-  min-height: 124px;
-  padding: 16px 8px;
-  border-radius: var(--radius);
-  background: var(--page-card);
-  color: var(--page-text);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.2;
-  text-align: center;
-  transition:
-    transform 0.2s ease-out,
-    box-shadow 0.2s ease-out;
-
-  &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgb(7 37 107 / 0.18);
-  }
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 mat-icon,
 .mono-badge {
-  width: 44px;
-  height: 44px;
+  width: 20px;
+  height: 20px;
+}
+
+// Logos stay grey so they don't compete with the text.
+mat-icon {
+  filter: grayscale(1);
 }
 
 .mono-badge {
   display: grid;
   place-items: center;
-  border-radius: 10px;
-  background: var(--page-accent);
-  color: var(--page-card);
-  font-weight: 800;
+  border: 1px solid var(--page-border);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
 }

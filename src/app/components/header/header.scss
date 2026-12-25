@@ -10,23 +10,17 @@
   z-index: 10;
   height: 64px;
   padding: 0 var(--gutter);
-  border-bottom: 1px solid var(--page-border);
 
   @include mat.toolbar-overrides((
-    container-background-color: var(--nav-back-color),
+    container-background-color: var(--page-background),
     container-text-color: var(--page-text),
-  ));
-  @include mat.button-overrides((
-    text-label-text-color: var(--page-text),
-    text-state-layer-color: var(--page-accent),
   ));
 }
 
 .site-title {
-  font-size: 19px;
-  font-weight: 800;
-  font-stretch: 118%;
-  letter-spacing: -0.01em;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .example-spacer {
@@ -34,25 +28,29 @@
 }
 
 .site-header a {
-  font-size: 15px;
-  font-weight: 600;
+  // Buttons in a toolbar take their colour from the toolbar's text colour.
+  @include mat.toolbar-overrides((
+    container-text-color: var(--page-muted),
+  ));
+  @include mat.button-overrides((
+    text-state-layer-color: transparent,
+    text-ripple-color: transparent,
+  ));
 
-  // Underline that grows in on hover.
-  &::after {
-    content: '';
-    position: absolute;
-    inset: auto 12px 5px;
-    height: 3px;
-    border-radius: 3px;
-    background: var(--page-button);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.2s ease-out;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+
+  &:hover,
+  &:focus-visible {
+    @include mat.toolbar-overrides((
+      container-text-color: var(--page-text),
+    ));
   }
 
-  &:hover::after,
-  &:focus-visible::after {
-    transform: scaleX(1);
+  // Line the last link up with the edge of the content.
+  &:last-child {
+    margin-right: -12px;
   }
 }
 
@@ -64,13 +62,13 @@
     align-content: flex-start;
     justify-content: space-between;
     height: 92px;
-    padding: 0 12px;
+    padding: 0 16px;
   }
 
   .site-title {
     flex: 0 0 100%;
     height: 44px;
-    padding: 0 8px;
+    padding: 0 4px;
     line-height: 48px;
   }
 
@@ -83,10 +81,9 @@
     height: 44px;
     padding: 0 4px;
     font-size: 13px;
-    letter-spacing: 0;
 
-    &::after {
-      inset-inline: 4px;
+    &:last-child {
+      margin-right: 0;
     }
   }
 }

@@ -4,16 +4,7 @@
   --page-background: #{$light-page-background};
   --page-text: #{$light-page-text};
   --page-muted: #{$light-page-muted};
-  --page-accent: #{$light-page-accent};
   --page-border: #{$light-page-border};
-  --page-panel: #{$light-page-panel};
-  --page-card: #{$light-page-card};
-  --page-button: #{$light-page-button};
-  --page-button-text: #{$light-page-button-text};
-  --page-deep: #{$light-page-deep};
-  --nav-back-color: #{$light-nav-back-color};
-  --hero-top: #{$light-hero-top};
-  --hero-bottom: #{$light-hero-bottom};
 }
 
 #shell.theme-dark {
@@ -21,14 +12,5 @@
   --page-background: #{$dark-page-background};
   --page-text: #{$dark-page-text};
   --page-muted: #{$dark-page-muted};
-  --page-accent: #{$dark-page-accent};
   --page-border: #{$dark-page-border};
-  --page-panel: #{$dark-page-panel};
-  --page-card: #{$dark-page-card};
-  --page-button: #{$dark-page-button};
-  --page-button-text: #{$dark-page-button-text};
-  --page-deep: #{$dark-page-deep};
-  --nav-back-color: #{$dark-nav-back-color};
-  --hero-top: #{$dark-hero-top};
-  --hero-bottom: #{$dark-hero-bottom};
 }

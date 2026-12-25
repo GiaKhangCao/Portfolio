@@ -1,4 +1,4 @@
-.experience-section {
-  // About and Experience share a background, so one gap between them is enough.
-  padding-top: 0;
+.timeline {
+  display: grid;
+  gap: 48px;
 }
