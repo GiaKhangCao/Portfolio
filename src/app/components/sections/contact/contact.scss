@@ -1,0 +1,128 @@
+@use '@angular/material' as mat;
+
+.contact-section {
+  background: var(--page-deep);
+
+  h2 {
+    color: #ffffff;
+  }
+}
+
+.contact-card {
+  @include mat.card-overrides((
+    elevated-container-color: var(--page-card),
+    elevated-container-shape: 20px,
+    elevated-container-elevation: none,
+  ));
+
+  padding: clamp(24px, 4vw, 56px);
+  color: var(--page-text);
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px clamp(32px, 6vw, 88px);
+}
+
+.contact-info p {
+  margin: 12px 0 24px;
+  color: var(--page-muted);
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--page-border);
+
+  span:first-child {
+    color: var(--page-muted);
+  }
+
+  span:last-child {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  a {
+    color: var(--page-accent);
+    text-underline-offset: 3px;
+  }
+}
+
+.contact-form {
+  display: grid;
+
+  // Spacing comes from the margins below, not from line breaks.
+  br {
+    display: none;
+  }
+
+  label {
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px 14px;
+    border: 2px solid var(--page-border);
+    border-radius: 10px;
+    background: var(--page-background);
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.15s;
+
+    &::placeholder {
+      color: var(--page-muted);
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: var(--page-accent);
+      outline: none;
+    }
+  }
+
+  textarea {
+    min-height: 132px;
+    resize: vertical;
+  }
+
+  button {
+    min-height: 50px;
+    border: 0;
+    border-radius: 99px;
+    background: var(--page-button);
+    color: var(--page-button-text);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+@media (max-width: 800px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Stack label over value so the email address fits on one line.
+@media (max-width: 480px) {
+  .contact-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

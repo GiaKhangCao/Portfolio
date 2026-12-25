@@ -7,6 +7,7 @@
 @use '@angular/material' as mat;
 @use './styles/variables' as *;
 @use './styles/theme';
+@use './styles/layout';
 
 html {
   @include mat.theme((
@@ -14,7 +15,7 @@ html {
       primary: mat.$azure-palette,
       tertiary: mat.$blue-palette,
     ),
-    typography: Roboto,
+    typography: Archivo,
     density: 0,
   ));
 }
@@ -39,4 +40,4 @@ body {
 
 html, body { height: 100%; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; font-family: Archivo, Roboto, "Helvetica Neue", sans-serif; }

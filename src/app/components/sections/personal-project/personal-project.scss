@@ -1,0 +1,16 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px;
+}
+
+// Cards alternate colour; project-card reads these two variables.
+app-project-card {
+  --project-fill: #0a50d8;
+  --project-ink: #ffffff;
+
+  &:nth-child(even) {
+    --project-fill: var(--page-button);
+    --project-ink: var(--page-button-text);
+  }
+}

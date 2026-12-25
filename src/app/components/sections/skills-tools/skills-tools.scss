@@ -1,0 +1,8 @@
+.skill-section {
+  background: var(--page-panel);
+}
+
+.skills-list {
+  display: grid;
+  gap: clamp(36px, 4vw, 52px);
+}

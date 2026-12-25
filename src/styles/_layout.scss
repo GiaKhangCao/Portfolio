@@ -1,0 +1,67 @@
+// Layout and type shared by every section. Anything specific to one component
+// belongs in that component's own .scss file.
+
+:root {
+  --content-width: 1200px;
+  // Side padding that keeps content centred while backgrounds run full width.
+  --gutter: max(20px, 5vw, calc((100vw - var(--content-width)) / 2));
+  --section-space: clamp(64px, 9vw, 120px);
+  // Left column (headings, dates, categories) and right column (content).
+  --split: minmax(0, 4fr) minmax(0, 8fr);
+  --radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.site-main section {
+  padding: var(--section-space) var(--gutter);
+}
+
+.site-main h1,
+.site-main h2,
+.site-main h3 {
+  margin: 0;
+  font-weight: 800;
+  font-stretch: 118%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.site-main h2 {
+  margin-bottom: clamp(28px, 4vw, 56px);
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.05;
+}
+
+.site-main h3 {
+  font-size: clamp(21px, 2vw, 26px);
+  line-height: 1.2;
+}
+
+:focus-visible {
+  outline: 3px solid var(--page-button);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  :root {
+    --split: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
